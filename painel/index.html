@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painel Bebop Jogos</title><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--c:#38c6ff;--m:#c77dff;--bg:#120a2a;--card:#1d1240;--ink:#e8f7ff;--dim:#9fb3c8}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Montserrat,sans-serif}
+h1,h2{font-family:"Archivo Black";text-transform:uppercase;margin:0 0 .5em}h1{color:var(--c);font-size:26px}
+.w{max-width:960px;margin:auto;padding:20px}
+button,.btn{min-height:46px;padding:0 20px;border:0;background:var(--c);color:#0c0620;font:700 16px Montserrat;cursor:pointer}
+button.s{background:transparent;color:var(--ink);border:1px solid #ffffff33}button.d{background:#ff5c7a}
+input,select,textarea{width:100%;min-height:46px;font:16px Montserrat;background:#0c0620;color:var(--ink);border:1px solid #38c6ff66;padding:8px 12px}
+label{display:block;margin:12px 0 4px;font-weight:700;font-size:15px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tabs button{background:var(--card);color:var(--ink)}.tabs button[aria-pressed=true]{background:var(--m);color:#0c0620}
+.row{display:flex;gap:14px;align-items:center;background:var(--card);padding:12px;margin-bottom:10px}.row img{width:64px;height:64px;object-fit:cover}.row .t{flex:1}.row small{color:var(--dim);display:block}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--c);width:min(560px,94vw)}
+.msg{color:var(--dim)}.hide{display:none}:focus-visible{outline:3px solid #e8f03a}
+</style></head><body><div class="w">
+<div class="top"><h1>Painel Bebop Jogos</h1><button class="s hide" id="sair">Sair</button></div>
+<section id="login"><p>Entre para editar o site.</p>
+<button id="google">Entrar com Google</button>
+<details style="margin-top:16px"><summary>Entrar com e-mail e senha</summary>
+<label for="email">E-mail</label><input id="email" type="email" autocomplete="username"><label for="senha">Senha</label><input id="senha" type="password" autocomplete="current-password"><p><button id="entrar">Entrar</button></p></details>
+<p class="msg" id="lmsg"></p></section>
+<section id="app" class="hide">
+<label for="aviso">Aviso no topo do site</label><div style="display:flex;gap:8px"><input id="aviso"><button id="salvaAviso">Salvar</button></div>
+<div class="tabs" id="tabs"></div><div class="top"><h2 id="tt"></h2><button id="novo">+ Adicionar</button></div><div id="lista"></div></section>
+<dialog id="dlg"><form id="frm" method="dialog"><div id="campos"></div><p style="display:flex;gap:8px;flex-wrap:wrap"><button type="submit" id="ok">Salvar</button><button type="button" class="s" id="cancel">Cancelar</button></p><p class="msg" id="fmsg"></p></form></dialog>
+</div>
+<script src="../config.js"></script>
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm";
+const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cfg=window.BEBOP_CONFIG||{};
+if(!cfg.supabaseUrl){$('lmsg').textContent='Configure o config.js com os dados do Supabase.';throw 0}
+const sb=createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);
+const DIAS=['SEG','TER','QUA','QUI','SEX','SAB','DOM'],CATS=['Estratégia','Família','Festa','Dupla','TCG','RPG'];
+const SEC={
+ carrossel:{t:'Carrossel',f:[['imagem_url','Imagem','img'],['legenda','Etiqueta no canto','txt'],['descricao','Descrição da imagem','txt']],linha:r=>[r.imagem_url,r.legenda,r.descricao]},
+ agenda:{t:'Agenda',f:[['dia','Dia','sel',DIAS],['jogos','Jogos (um por linha)','lista'],['horario','Horário (opcional)','txt']],linha:r=>[null,r.dia,(r.jogos||[]).join(', ')]},
+ acervo:{t:'Acervo',f:[['nome','Nome','txt'],['min','Mínimo de jogadores','num'],['max','Máximo de jogadores','num'],['tempo','Duração (min)','num'],['categoria','Categoria','sel',CATS],['imagem_url','Foto da caixa (opcional)','img']],linha:r=>[r.imagem_url,r.nome,`${r.min}–${r.max} jog. · ${r.categoria||''}`]},
+ horarios:{t:'Horários',f:[['dias','Dias','txt'],['horas','Horário','txt']],linha:r=>[null,r.dias,r.horas]}};
+let aba='carrossel',dados=[],edit=null;
+$('tabs').innerHTML=Object.entries(SEC).map(([k,v])=>`<button data-k="${k}">${v.t}</button>`).join('');
+$('tabs').onclick=e=>{const k=e.target.dataset.k;if(k){aba=k;listar()}};
+$('google').onclick=()=>sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href.split('#')[0]}});
+$('entrar').onclick=async()=>{const {error}=await sb.auth.signInWithPassword({email:$('email').value,password:$('senha').value});if(error)$('lmsg').textContent='E-mail ou senha incorretos.'};
+$('sair').onclick=()=>sb.auth.signOut();
+sb.auth.onAuthStateChange(async(_,s)=>{
+ const on=!!s;$('login').classList.toggle('hide',on);$('app').classList.toggle('hide',!on);$('sair').classList.toggle('hide',!on);
+ if(!on)return;const {data:ok}=await sb.rpc('is_admin');
+ if(!ok){$('app').classList.add('hide');$('login').classList.remove('hide');$('lmsg').textContent=`A conta ${s.user.email} não tem permissão para editar. Peça para adicionarem seu e-mail.`;return}
+ const {data:c}=await sb.from('config').select().eq('chave','aviso_topo').maybeSingle();$('aviso').value=c?.valor||'';listar()});
+$('salvaAviso').onclick=async()=>{await sb.from('config').upsert({chave:'aviso_topo',valor:$('aviso').value});$('salvaAviso').textContent='Salvo ✓';setTimeout(()=>$('salvaAviso').textContent='Salvar',1500)};
+async function listar(){
+ document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==aba));$('tt').textContent=SEC[aba].t;
+ const {data,error}=await sb.from(aba).select().order('ordem');dados=data||[];
+ $('lista').innerHTML=error?'<p>Erro ao carregar.</p>':dados.map((r,i)=>{const [img,a,b]=SEC[aba].linha(r);return `<div class="row">${img?`<img src="${esc(img)}" alt="">`:''}<div class="t"><b>${esc(a)}</b><small>${esc(b)}</small></div><button class="s" data-up="${i}" aria-label="Subir" ${i?'':'disabled'}>↑</button><button class="s" data-ed="${i}">Editar</button><button class="d" data-rm="${i}">Remover</button></div>`}).join('')||'<p class="msg">Nada cadastrado.</p>'}
+$('lista').onclick=async e=>{const d=e.target.dataset;
+ if(d.ed)abrir(dados[d.ed]);
+ if(d.rm&&confirmar(e.target)){await sb.from(aba).delete().eq('id',dados[d.rm].id);listar()}
+ if(d.up){const i=+d.up,a=dados[i],b=dados[i-1];await sb.from(aba).upsert([{...a,ordem:b.ordem},{...b,ordem:a.ordem===b.ordem?b.ordem+1:a.ordem}]);listar()}};
+function confirmar(b){if(b.dataset.ok)return true;b.dataset.ok=1;b.textContent='Confirmar?';setTimeout(()=>{delete b.dataset.ok;b.textContent='Remover'},3000);return false}
+$('novo').onclick=()=>abrir(null);$('cancel').onclick=()=>$('dlg').close();
+function abrir(r){edit=r;$('fmsg').textContent='';
+ $('campos').innerHTML=SEC[aba].f.map(([n,l,t,o])=>{const v=r?.[n]??'';const id='f_'+n;
+  if(t=='sel')return `<label for="${id}">${l}</label><select id="${id}">${o.map(x=>`<option ${x==v?'selected':''}>${x}</option>`).join('')}</select>`;
+  if(t=='lista')return `<label for="${id}">${l}</label><textarea id="${id}" rows="4">${esc((v||[]).join('\n'))}</textarea>`;
+  if(t=='img')return `<label for="${id}">${l}</label>${v?`<img src="${esc(v)}" alt="" style="max-width:120px;display:block;margin-bottom:6px">`:''}<input id="${id}" type="file" accept="image/*"><input type="hidden" id="${id}_v" value="${esc(v)}">`;
+  return `<label for="${id}">${l}</label><input id="${id}" type="${t=='num'?'number':'text'}" value="${esc(v)}">`}).join('');$('dlg').showModal()}
+$('frm').onsubmit=async e=>{e.preventDefault();$('ok').disabled=true;$('fmsg').textContent='Salvando…';
+ try{const reg={};for(const [n,,t] of SEC[aba].f){const el=$('f_'+n);
+  if(t=='img'){const f=el.files[0];if(f){const p=`${aba}/${Date.now()}-${f.name.replace(/[^\w.-]/g,'_')}`;const up=await sb.storage.from('imagens').upload(p,f);if(up.error)throw up.error;reg[n]=sb.storage.from('imagens').getPublicUrl(p).data.publicUrl}else reg[n]=$('f_'+n+'_v').value||null}
+  else if(t=='lista')reg[n]=el.value.split('\n').map(x=>x.trim()).filter(Boolean);
+  else if(t=='num')reg[n]=el.value===''?null:+el.value;else reg[n]=el.value}
+  if(aba=='carrossel'&&!reg.imagem_url)throw Error('Escolha uma imagem.');
+  const q=edit?sb.from(aba).update(reg).eq('id',edit.id):sb.from(aba).insert({...reg,ordem:dados.length?Math.max(...dados.map(d=>d.ordem))+1:0});
+  const {error}=await q;if(error)throw error;$('dlg').close();listar()}
+ catch(err){$('fmsg').textContent='Não foi possível salvar: '+(err.message||err)}finally{$('ok').disabled=false}};
+</script></body></html>

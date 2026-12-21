@@ -103,14 +103,22 @@ footer{background:#05040b;color:var(--dim);border-top:1px solid var(--m);padding
 <div class="sw" id="sw"></div><p>Da arte da agenda: títulos em fonte pesada (proposta <b>Archivo Black</b>), destaque manuscrito (<b>Kaushan Script</b>), logo em fonte tecno arredondada (aprox. <b>Audiowide</b>) e texto em <b>Montserrat</b>. Logo: dado D20 azul com “BEBOP JOGOS” e a linha “TCG · BOARDGAMES · RPG”. Tom de voz informal e de comunidade: “Vem junto”, “Acompanhe a gente”.</p></div></section>
 
 <footer><div class="w"><div><p class="logo"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#38c6ff" stroke-width="2"><path d="M15 2 27 9v12l-12 7L3 21V9z" fill="#38c6ff33"/><path d="M15 2 8 19h14zM3 9l5 10M27 9l-5 10M8 19l7 9 7-9"/></svg>BEBOP</p><p>A sua próxima aventura começa aqui!</p></div><div>WhatsApp: (47) 99110-0346<br>Brusque, SC</div><div>Protótipo v3</div></div></footer>
-<script>{
+<script src="config.js"></script><script>{
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 const WA="https://api.whatsapp.com/send?phone=5547991100346&text="+encodeURIComponent("Olá! Quero reservar uma mesa na Bebop Jogos.");
 document.querySelectorAll('[data-r]').forEach(a=>a.href=WA);
 const CORES={"Estratégia":"#e8f03a","Família":"#38c6ff","Festa":"#c77dff","Dupla":"#3dff8a","TCG":"#e040fb","RPG":"#ff8a3d"};
 const DIAS=["DOM","SEG","TER","QUA","QUI","SEX","SAB"];
-fetch('content.json',{cache:'no-store'}).then(r=>r.json()).then(D=>{
+const CFG=window.BEBOP_CONFIG||{};
+async function carregar(){
+ if(!CFG.supabaseUrl)return (await fetch('content.json',{cache:'no-store'})).json();
+ const h={apikey:CFG.supabaseAnonKey,Authorization:'Bearer '+CFG.supabaseAnonKey};
+ const get=t=>fetch(`${CFG.supabaseUrl}/rest/v1/${t}?select=*&order=ordem`,{headers:h}).then(r=>{if(!r.ok)throw Error(t);return r.json()});
+ const [carrossel,agenda,acervo,horarios,cfg]=await Promise.all(['carrossel','agenda','acervo','horarios'].map(get).concat(fetch(`${CFG.supabaseUrl}/rest/v1/config?select=*`,{headers:h}).then(r=>r.json())));
+ return {carrossel:carrossel.map(c=>({...c,imagem:c.imagem_url})),agenda,acervo,horarios,aviso_topo:(cfg.find(c=>c.chave=='aviso_topo')||{}).valor};
+}
+carregar().catch(e=>{console.error(e);return fetch('content.json').then(r=>r.json())}).then(D=>{
 /* carrossel */
 const tr=$('tr');tr.innerHTML=(D.carrossel||[]).map(c=>`<div class="sl" data-cap="${esc(c.legenda)}"><img class="bg" src="${esc(c.imagem)}" alt=""><img src="${esc(c.imagem)}" alt="${esc(c.descricao||c.legenda)}"></div>`).join('');
 const sl=[...tr.children],dots=$('dots');
