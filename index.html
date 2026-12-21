@@ -74,19 +74,13 @@ footer{background:#05040b;color:var(--dim);border-top:1px solid var(--m);padding
 <p style="color:var(--m);font-weight:700;letter-spacing:.1em;margin:0 0 10px">TCG · BOARDGAMES · RPG</p><h1>A sua próxima aventura começa aqui!</h1>
 <p>Loja de card games, jogos de tabuleiro e RPG em Brusque. Torneios toda semana de Pokémon, Magic, One Piece e muito mais.</p>
 <div class="row"><a class="btn" href="#" data-r>Reservar mesa no WhatsApp</a><a class="btn c" href="#acervo">Ver acervo</a></div>
-<div class="info"><div><span>Hoje</span><b id="today">Aberto</b></div><div><span>Endereço</span>R. Ernesto Bianchini, 35, Guarani</div><div><span>WhatsApp</span>(47) 99110-0346</div></div></div>
+<div class="info"><div><span>Aviso</span><b id="today">Aberto</b></div><div><span>Endereço</span>R. Ernesto Bianchini, 35, Guarani</div><div><span>WhatsApp</span>(47) 99110-0346</div></div></div>
 <div class="car"><div class="cw"><div class="track" id="tr" tabindex="0" aria-label="Destaques da loja">
-<div class="sl" data-cap="Promoção"><img class="bg" src="madrugadao.jpg" alt=""><img src="madrugadao.jpg" alt="Último Madrugadão, 19 de dezembro, das 22h às 5h"></div>
-<div class="sl" data-cap="Agenda de torneios"><img class="bg" src="agenda.png" alt=""><img src="agenda.png" alt="Agenda de torneios da Bebop Jogos"></div>
-<div class="sl" data-cap="A loja"><img class="bg" src="loja.jpg" alt=""><img src="loja.jpg" alt="Interior da loja com prateleiras de cartas e colecionáveis"></div>
-<div class="sl" data-cap="Torneios"><img class="bg" src="torneio.jpg" alt=""><img src="torneio.jpg" alt="Jogadores reunidos em volta de uma mesa de cartas"></div>
-<div class="sl" data-cap="Vencedores"><img class="bg" src="vencedores.jpg" alt=""><img src="vencedores.jpg" alt="Vencedores de torneio com seus prêmios"></div>
 </div><b class="tag" id="cap"></b><button class="nv p" id="pv" aria-label="Anterior">‹</button><button class="nv n" id="nx" aria-label="Próxima">›</button></div></div><div class="cap"><div class="dots" id="dots"></div></div></div></div>
 
 <section id="agenda"><div class="w"><h2>Agenda</h2><p>Toda semana, um torneio por dia. Inscreva-se pelo WhatsApp.</p><div class="wk" id="wk"></div></div></section>
 
 <section id="acervo" class="alt"><div class="w"><h2>Acervo</h2>
-<p class="note">Lista de exemplo. Trocar pelos jogos reais da loja.</p>
 <div class="f"><input id="q" type="search" placeholder="Buscar jogo…" aria-label="Buscar jogo">
 <select id="np" aria-label="Jogadores"><option value="0">Qualquer nº de jogadores</option><option>2</option><option>4</option><option>6</option></select></div>
 <div class="f" id="chips"></div>
@@ -100,7 +94,7 @@ footer{background:#05040b;color:var(--dim);border-top:1px solid var(--m);padding
 <p>R. Ernesto Bianchini, 35, Guarani, Brusque, SC, 88350-600</p>
 <div class="row"><a class="btn c" href="https://www.google.com/maps/dir/?api=1&destination=R.%20Ernesto%20Bianchini%2C%2035%20-%20Guarani%2C%20Brusque%20-%20SC">Como chegar</a><a class="btn" href="#" data-r>Reservar mesa</a></div></div>
 <div><iframe src="https://www.google.com/maps?q=R.+Ernesto+Bianchini,+35+-+Guarani,+Brusque+-+SC&output=embed" width="100%" height="300" style="border:2px solid var(--c);display:block" title="Mapa da Bebop Jogos" loading="lazy"></iframe>
-<h3 style="margin-top:24px">Horários</h3><div class="hrs" id="hrs"></div><p class="note">Horários de exemplo, confirmar com a loja.</p></div></div></section>
+<h3 style="margin-top:24px">Horários</h3><div class="hrs" id="hrs"></div></div></div></section>
 
 <section id="conteudo"><div class="w"><h2>Conteúdo e comunidade</h2><div class="grid" id="links"></div></div></section>
 
@@ -110,35 +104,41 @@ footer{background:#05040b;color:var(--dim);border-top:1px solid var(--m);padding
 
 <footer><div class="w"><div><p class="logo"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#38c6ff" stroke-width="2"><path d="M15 2 27 9v12l-12 7L3 21V9z" fill="#38c6ff33"/><path d="M15 2 8 19h14zM3 9l5 10M27 9l-5 10M8 19l7 9 7-9"/></svg>BEBOP</p><p>A sua próxima aventura começa aqui!</p></div><div>WhatsApp: (47) 99110-0346<br>Brusque, SC</div><div>Protótipo v3</div></div></footer>
 <script>{
-const tr=document.getElementById('tr'),sl=[...tr.children],dots=document.getElementById('dots');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const WA="https://api.whatsapp.com/send?phone=5547991100346&text="+encodeURIComponent("Olá! Quero reservar uma mesa na Bebop Jogos.");
+document.querySelectorAll('[data-r]').forEach(a=>a.href=WA);
+const CORES={"Estratégia":"#e8f03a","Família":"#38c6ff","Festa":"#c77dff","Dupla":"#3dff8a","TCG":"#e040fb","RPG":"#ff8a3d"};
+const DIAS=["DOM","SEG","TER","QUA","QUI","SEX","SAB"];
+fetch('content.json',{cache:'no-store'}).then(r=>r.json()).then(D=>{
+/* carrossel */
+const tr=$('tr');tr.innerHTML=(D.carrossel||[]).map(c=>`<div class="sl" data-cap="${esc(c.legenda)}"><img class="bg" src="${esc(c.imagem)}" alt=""><img src="${esc(c.imagem)}" alt="${esc(c.descricao||c.legenda)}"></div>`).join('');
+const sl=[...tr.children],dots=$('dots');
 dots.innerHTML=sl.map((_,i)=>`<button aria-label="Slide ${i+1}"></button>`).join('');const db=[...dots.children];
-const cur=()=>Math.round(tr.scrollLeft/tr.clientWidth);const go=i=>tr.scrollTo({left:((i+sl.length)%sl.length)*tr.clientWidth,behavior:'smooth'});
-const mark=()=>{db.forEach((b,i)=>b.setAttribute('aria-current',i==cur()));document.getElementById('cap').textContent=sl[cur()]?.dataset.cap||''};tr.addEventListener('scroll',mark);mark();
-db.forEach((b,i)=>b.onclick=()=>go(i));document.getElementById('pv').onclick=()=>go(cur()-1);document.getElementById('nx').onclick=()=>go(cur()+1);
+const cur=()=>Math.round(tr.scrollLeft/tr.clientWidth);const go=i=>sl.length&&tr.scrollTo({left:((i+sl.length)%sl.length)*tr.clientWidth,behavior:'smooth'});
+const mark=()=>{db.forEach((b,i)=>b.setAttribute('aria-current',i==cur()));$('cap').textContent=sl[cur()]?.dataset.cap||''};tr.addEventListener('scroll',mark);mark();
+db.forEach((b,i)=>b.onclick=()=>go(i));$('pv').onclick=()=>go(cur()-1);$('nx').onclick=()=>go(cur()+1);
 tr.onkeydown=e=>{if(e.key=='ArrowRight')go(cur()+1);if(e.key=='ArrowLeft')go(cur()-1)};
 let hold=false;tr.parentElement.onmouseenter=()=>hold=true;tr.parentElement.onmouseleave=()=>hold=false;
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(!hold&&!document.hidden)go(cur()+1)},5000);
-const WA="https://api.whatsapp.com/send?phone=5547991100346&text="+encodeURIComponent("Olá! Quero reservar uma mesa na Bebop Jogos.");
-document.querySelectorAll('[data-r]').forEach(a=>a.href=WA);
-const G=[["Catan",3,4,90,"Estratégia","#e8f03a"],["Ticket to Ride",2,5,60,"Família","#38c6ff"],["Dixit",3,6,30,"Festa","#c77dff"],["Azul",2,4,40,"Família","#38c6ff"],["Codenames",4,8,20,"Festa","#c77dff"],["Terraforming Mars",1,5,120,"Estratégia","#e8f03a"],["Patchwork",2,2,30,"Dupla","#3dff8a"],["Wingspan",1,5,70,"Estratégia","#e8f03a"],["7 Wonders Duel",2,2,30,"Dupla","#3dff8a"],["Exploding Kittens",2,5,15,"Festa","#c77dff"]];
-const C=["Todos","Estratégia","Família","Festa","Dupla"];let cat="Todos";
-const chips=document.getElementById('chips');
-chips.innerHTML=C.map(c=>`<button class="chip" aria-pressed="${c==cat}">${c}</button>`).join('');
+/* agenda */
+const dd=DIAS[new Date().getDay()];
+$('wk').innerHTML=(D.agenda||[]).map(w=>{const h=w.dia==dd;return `<div class="day${h?" now":""}">${h?'<span class="tg">HOJE</span>':""}<h3>${esc(w.dia)}</h3>${(w.jogos||[]).map(x=>`<p>${esc(x)}</p>`).join("")}${w.horario?`<span class="note">${esc(w.horario)}</span>`:""}<p style="height:10px"></p><a class="btn ${h?"c":"m"}" href="${WA}">Inscrever</a></div>`}).join("");
+/* acervo */
+const G=D.acervo||[];const C=["Todos",...new Set(G.map(g=>g.categoria).filter(Boolean))];let cat="Todos";
+const chips=$('chips');chips.innerHTML=C.map(c=>`<button class="chip" aria-pressed="${c==cat}">${esc(c)}</button>`).join('');
 chips.onclick=e=>{if(e.target.tagName!='BUTTON')return;cat=e.target.textContent;chips.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b==e.target));draw()};
-const q=document.getElementById('q'),np=document.getElementById('np');
+const q=$('q'),np=$('np');
 function draw(){const t=q.value.toLowerCase(),n=+np.value;
-const r=G.filter(g=>(cat=="Todos"||g[4]==cat)&&g[0].toLowerCase().includes(t)&&(!n||(g[1]<=n&&g[2]>=n)));
-document.getElementById('games').innerHTML=r.length?r.map(g=>`<div class="g"><div class="art" style="background:${g[5]}">${g[0][0]}</div><h3>${g[0]}</h3><div class="tags"><i>${g[1]==g[2]?g[1]:g[1]+"–"+g[2]} jog.</i><i>${g[3]} min</i><i>${g[4]}</i></div></div>`).join(''):'<p>Nenhum jogo encontrado.</p>'}
+const r=G.filter(g=>(cat=="Todos"||g.categoria==cat)&&String(g.nome).toLowerCase().includes(t)&&(!n||(g.min<=n&&g.max>=n)));
+$('games').innerHTML=r.length?r.map(g=>`<div class="g"><div class="art" style="background:${CORES[g.categoria]||"#38c6ff"}">${g.imagem?`<img src="${esc(g.imagem)}" alt="" style="width:100%;height:100%;object-fit:cover">`:esc(String(g.nome)[0])}</div><h3>${esc(g.nome)}</h3><div class="tags"><i>${g.min==g.max?esc(g.min):esc(g.min)+"–"+esc(g.max)} jog.</i>${g.tempo?`<i>${esc(g.tempo)} min</i>`:""}<i>${esc(g.categoria)}</i></div></div>`).join(''):'<p>Nenhum jogo encontrado.</p>'}
 q.oninput=draw;np.onchange=draw;draw();
-const W=[["SEG",1,["Pokémon"]],["TER",2,["Flesh and Blood"]],["QUA",3,["Dragon Ball","Lorcana","Yu-Gi-Oh!","Riftbound"]],["QUI",4,["Pauper"]],["SEX",5,["Commander 500","Boardgames"]],["SAB",6,["One Piece"]]];const dd=new Date().getDay();
-document.getElementById("wk").innerHTML=W.map(w=>`<div class="day${w[1]==dd?" now":""}">${w[1]==dd?'<span class="tg">HOJE</span>':""}<h3>${w[0]}</h3>${w[2].map(x=>`<p>${x}</p>`).join("")}<p style="height:10px"></p><a class="btn ${w[1]==dd?"c":"m"}" href="${WA}">Inscrever</a></div>`).join("");
-const E=[["20","dez","Noite de Catan","Torneio casual, inscrição pelo WhatsApp. 19h"],["27","dez","Festa de fim de ano","Jogos de festa até tarde. 18h"],["10","jan","Aprenda a jogar","Mesas guiadas para iniciantes. 15h"]];
-void E.map(e=>`<div class="ev"><div class="d">${e[0]}<small>${e[1]}</small></div><div><h3>${e[2]}</h3><span class="note">${e[3]}</span></div><a class="btn m" href="${WA}">Participar</a></div>`).join('');
-const H=[["Segunda a sexta","14h às 22h"],["Sábado","10h às 23h"],["Domingo","14h às 20h"]];
-document.getElementById('hrs').innerHTML=H.map(h=>`<div><span>${h[0]}</span><b>${h[1]}</b></div>`).join('');
-const d=new Date().getDay();const td=document.getElementById('today');td.textContent=d==1?"Aberto hoje":"Aberto hoje";td.className="open";
+/* horários */
+$('hrs').innerHTML=(D.horarios||[]).map(h=>`<div><span>${esc(h.dias)}</span><b>${esc(h.horas)}</b></div>`).join('');
+$('today').textContent=D.aviso_topo||"Aberto hoje";
+}).catch(e=>console.error('content.json',e));
 const L=[["YouTube","Gameplays e indicações","https://www.youtube.com/@BebopJogos","#c77dff"],["TikTok","@bebop.jogos","https://tiktok.com/@bebop.jogos","#38c6ff"],["Instagram","@bebopjogos","https://instagram.com/bebopjogos","#e8f03a"],["Comunidade","Grupo do WhatsApp","https://chat.whatsapp.com/IjRegkDdSWJ6BVEMMuPj9o","#3dff8a"]];
-document.getElementById('links').innerHTML=L.map(l=>`<a class="g" href="${l[2]}" style="text-decoration:none"><div class="art" style="background:${l[3]}">${l[0][0]}</div><h3>${l[0]}</h3><p class="note">${l[1]}</p></a>`).join('');
+$('links').innerHTML=L.map(l=>`<a class="g" href="${l[2]}" style="text-decoration:none"><div class="art" style="background:${l[3]}">${l[0][0]}</div><h3>${l[0]}</h3><p class="note">${l[1]}</p></a>`).join('');
 const S=[["#38c6ff","Azul Bebop"],["#c77dff","Lilás dos dias"],["#e040fb","Magenta neon"],["#e8f03a","Amarelo divisor"],["#120a2a","Roxo noite"]];
-document.getElementById('sw').innerHTML=S.map(s=>`<div><i style="background:${s[0]}"></i><p><b>${s[0]}</b><br>${s[1]}</p></div>`).join('');
+$('sw').innerHTML=S.map(s=>`<div><i style="background:${s[0]}"></i><p><b>${s[0]}</b><br>${s[1]}</p></div>`).join('');
 }</script></body></html>

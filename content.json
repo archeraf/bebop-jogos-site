@@ -1,0 +1,158 @@
+{
+  "aviso_topo": "Aberto hoje",
+  "carrossel": [
+    {
+      "imagem": "images/madrugadao.jpg",
+      "legenda": "Promoção",
+      "descricao": "Último Madrugadão, 19 de dezembro, das 22h às 5h"
+    },
+    {
+      "imagem": "images/agenda.png",
+      "legenda": "Agenda de torneios",
+      "descricao": "Agenda semanal de torneios"
+    },
+    {
+      "imagem": "images/loja.jpg",
+      "legenda": "A loja",
+      "descricao": "Interior da loja"
+    },
+    {
+      "imagem": "images/torneio.jpg",
+      "legenda": "Torneios",
+      "descricao": "Jogadores em volta de uma mesa"
+    },
+    {
+      "imagem": "images/vencedores.jpg",
+      "legenda": "Vencedores",
+      "descricao": "Vencedores com seus prêmios"
+    }
+  ],
+  "agenda": [
+    {
+      "dia": "SEG",
+      "jogos": [
+        "Pokémon"
+      ]
+    },
+    {
+      "dia": "TER",
+      "jogos": [
+        "Flesh and Blood"
+      ]
+    },
+    {
+      "dia": "QUA",
+      "jogos": [
+        "Dragon Ball",
+        "Lorcana",
+        "Yu-Gi-Oh!",
+        "Riftbound"
+      ]
+    },
+    {
+      "dia": "QUI",
+      "jogos": [
+        "Pauper"
+      ]
+    },
+    {
+      "dia": "SEX",
+      "jogos": [
+        "Commander 500",
+        "Boardgames"
+      ]
+    },
+    {
+      "dia": "SAB",
+      "jogos": [
+        "One Piece"
+      ]
+    }
+  ],
+  "acervo": [
+    {
+      "nome": "Catan",
+      "min": 3,
+      "max": 4,
+      "tempo": 90,
+      "categoria": "Estratégia"
+    },
+    {
+      "nome": "Ticket to Ride",
+      "min": 2,
+      "max": 5,
+      "tempo": 60,
+      "categoria": "Família"
+    },
+    {
+      "nome": "Dixit",
+      "min": 3,
+      "max": 6,
+      "tempo": 30,
+      "categoria": "Festa"
+    },
+    {
+      "nome": "Azul",
+      "min": 2,
+      "max": 4,
+      "tempo": 40,
+      "categoria": "Família"
+    },
+    {
+      "nome": "Codenames",
+      "min": 4,
+      "max": 8,
+      "tempo": 20,
+      "categoria": "Festa"
+    },
+    {
+      "nome": "Terraforming Mars",
+      "min": 1,
+      "max": 5,
+      "tempo": 120,
+      "categoria": "Estratégia"
+    },
+    {
+      "nome": "Patchwork",
+      "min": 2,
+      "max": 2,
+      "tempo": 30,
+      "categoria": "Dupla"
+    },
+    {
+      "nome": "Wingspan",
+      "min": 1,
+      "max": 5,
+      "tempo": 70,
+      "categoria": "Estratégia"
+    },
+    {
+      "nome": "7 Wonders Duel",
+      "min": 2,
+      "max": 2,
+      "tempo": 30,
+      "categoria": "Dupla"
+    },
+    {
+      "nome": "Exploding Kittens",
+      "min": 2,
+      "max": 5,
+      "tempo": 15,
+      "categoria": "Festa"
+    }
+  ],
+  "horarios": [
+    {
+      "dias": "Segunda a sexta",
+      "horas": "14h às 22h"
+    },
+    {
+      "dias": "Sábado",
+      "horas": "10h às 23h"
+    },
+    {
+      "dias": "Domingo",
+      "horas": "14h às 20h"
+    }
+  ]
+}
