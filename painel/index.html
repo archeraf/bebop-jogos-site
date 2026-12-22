@@ -25,7 +25,7 @@ dialog{background:var(--card);color:var(--ink);border:1px solid var(--c);width:m
 <p class="msg" id="lmsg"></p></section>
 <section id="app" class="hide">
 <label for="aviso">Aviso no topo do site</label><div style="display:flex;gap:8px"><input id="aviso"><button id="salvaAviso">Salvar</button></div>
-<div class="tabs" id="tabs"></div><div class="top"><h2 id="tt"></h2><button id="novo">+ Adicionar</button></div><div id="lista"></div></section>
+<div class="tabs" id="tabs"></div><div class="top"><h2 id="tt"></h2><button id="novo">+ Adicionar</button></div><p class="msg" id="erro" role="alert" style="color:#ff5c7a"></p><div id="lista"></div></section>
 <dialog id="dlg"><form id="frm" method="dialog"><div id="campos"></div><p style="display:flex;gap:8px;flex-wrap:wrap"><button type="submit" id="ok">Salvar</button><button type="button" class="s" id="cancel">Cancelar</button></p><p class="msg" id="fmsg"></p></form></dialog>
 </div>
 <script src="../config.js"></script>
@@ -47,27 +47,29 @@ $('tabs').onclick=e=>{const k=e.target.dataset.k;if(k){aba=k;listar()}};
 $('google').onclick=()=>sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href.split('#')[0]}});
 $('entrar').onclick=async()=>{const {error}=await sb.auth.signInWithPassword({email:$('email').value,password:$('senha').value});if(error)$('lmsg').textContent='E-mail ou senha incorretos.'};
 $('sair').onclick=()=>sb.auth.signOut();
-sb.auth.onAuthStateChange(async(_,s)=>{
+sb.auth.onAuthStateChange((_,s)=>setTimeout(()=>entrou(s),0));
+async function entrou(s){
  const on=!!s;$('login').classList.toggle('hide',on);$('app').classList.toggle('hide',!on);$('sair').classList.toggle('hide',!on);
  if(!on)return;const {data:ok}=await sb.rpc('is_admin');
  if(!ok){$('app').classList.add('hide');$('login').classList.remove('hide');$('lmsg').textContent=`A conta ${s.user.email} não tem permissão para editar. Peça para adicionarem seu e-mail.`;return}
- const {data:c}=await sb.from('config').select().eq('chave','aviso_topo').maybeSingle();$('aviso').value=c?.valor||'';listar()});
-$('salvaAviso').onclick=async()=>{await sb.from('config').upsert({chave:'aviso_topo',valor:$('aviso').value});$('salvaAviso').textContent='Salvo ✓';setTimeout(()=>$('salvaAviso').textContent='Salvar',1500)};
+ const {data:c}=await sb.from('config').select().eq('chave','aviso_topo').maybeSingle();$('aviso').value=c?.valor||'';listar()}
+$('salvaAviso').onclick=async()=>{const {error}=await sb.from('config').upsert({chave:'aviso_topo',valor:$('aviso').value});$('salvaAviso').textContent=error?'Erro ao salvar':'Salvo ✓';setTimeout(()=>$('salvaAviso').textContent='Salvar',1500)};
 async function listar(){
  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==aba));$('tt').textContent=SEC[aba].t;
  const {data,error}=await sb.from(aba).select().order('ordem');dados=data||[];
  $('lista').innerHTML=error?'<p>Erro ao carregar.</p>':dados.map((r,i)=>{const [img,a,b]=SEC[aba].linha(r);return `<div class="row">${img?`<img src="${esc(img)}" alt="">`:''}<div class="t"><b>${esc(a)}</b><small>${esc(b)}</small></div><button class="s" data-up="${i}" aria-label="Subir" ${i?'':'disabled'}>↑</button><button class="s" data-ed="${i}">Editar</button><button class="d" data-rm="${i}">Remover</button></div>`}).join('')||'<p class="msg">Nada cadastrado.</p>'}
 $('lista').onclick=async e=>{const d=e.target.dataset;
  if(d.ed)abrir(dados[d.ed]);
- if(d.rm&&confirmar(e.target)){await sb.from(aba).delete().eq('id',dados[d.rm].id);listar()}
- if(d.up){const i=+d.up,a=dados[i],b=dados[i-1];await sb.from(aba).upsert([{...a,ordem:b.ordem},{...b,ordem:a.ordem===b.ordem?b.ordem+1:a.ordem}]);listar()}};
+ if(d.rm&&confirmar(e.target)){const {error}=await sb.from(aba).delete().eq('id',dados[d.rm].id);if(error)alerta('Não foi possível remover.');listar()}
+ if(d.up){const i=+d.up,a=dados[i],b=dados[i-1];const {error}=await sb.from(aba).upsert([{...a,ordem:b.ordem},{...b,ordem:a.ordem===b.ordem?b.ordem+1:a.ordem}]);if(error)alerta('Não foi possível reordenar.');listar()}};
+function alerta(t){$('erro').textContent=t;setTimeout(()=>$('erro').textContent='',5000)}
 function confirmar(b){if(b.dataset.ok)return true;b.dataset.ok=1;b.textContent='Confirmar?';setTimeout(()=>{delete b.dataset.ok;b.textContent='Remover'},3000);return false}
 $('novo').onclick=()=>abrir(null);$('cancel').onclick=()=>$('dlg').close();
 function abrir(r){edit=r;$('fmsg').textContent='';
  $('campos').innerHTML=SEC[aba].f.map(([n,l,t,o])=>{const v=r?.[n]??'';const id='f_'+n;
   if(t=='sel')return `<label for="${id}">${l}</label><select id="${id}">${o.map(x=>`<option ${x==v?'selected':''}>${x}</option>`).join('')}</select>`;
   if(t=='lista')return `<label for="${id}">${l}</label><textarea id="${id}" rows="4">${esc((v||[]).join('\n'))}</textarea>`;
-  if(t=='img')return `<label for="${id}">${l}</label>${v?`<img src="${esc(v)}" alt="" style="max-width:120px;display:block;margin-bottom:6px">`:''}<input id="${id}" type="file" accept="image/*"><input type="hidden" id="${id}_v" value="${esc(v)}">`;
+  if(t=='img')return `<label for="${id}">${l}</label>${v?`<img src="${esc(v)}" alt="" style="max-width:120px;display:block;margin-bottom:6px">`:''}<input id="${id}" type="file" accept="image/jpeg,image/png,image/webp"><input type="hidden" id="${id}_v" value="${esc(v)}">`;
   return `<label for="${id}">${l}</label><input id="${id}" type="${t=='num'?'number':'text'}" value="${esc(v)}">`}).join('');$('dlg').showModal()}
 $('frm').onsubmit=async e=>{e.preventDefault();$('ok').disabled=true;$('fmsg').textContent='Salvando…';
  try{const reg={};for(const [n,,t] of SEC[aba].f){const el=$('f_'+n);

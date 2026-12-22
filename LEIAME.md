@@ -19,6 +19,8 @@ Enquanto o `config.js` estiver vazio, o site lê o `content.json`.
    **Authentication > Sign In / Providers > Google**.
 3. Copie *Client ID* e *Client Secret* para essa tela do Supabase e ative o Google.
 
+**Importante:** em **Authentication > Sign In / Providers > Email**, deixe **Confirm email** LIGADO e desligue **Allow new users to sign up**. Sem isso, alguém pode criar conta com o e-mail do dono.
+
 Qualquer pessoa consegue entrar com o Google, mas só os e-mails da tabela `admins` conseguem editar.
 Para dar acesso a alguém: **Table Editor > admins > Insert row** com o e-mail.
 
