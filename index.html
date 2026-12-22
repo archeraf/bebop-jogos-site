@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bebop Jogos protótipo</title>
-<meta name="claude:search" content="Protótipo de site para a Bebop Jogos, loja de jogos de tabuleiro em Brusque, SC. Tem reserva de mesa pelo WhatsApp, acervo de jogos com filtros, agenda de eventos, galeria de fotos, horários e identidade visual. Visual cyberpunk em roxo escuro com azul e lilás neon.">
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Montserrat:wght@500;700&family=Audiowide&family=Kaushan+Script&display=swap" rel="stylesheet">
+<title>Bebop Jogos · TCG, Boardgames e RPG em Brusque</title>
+<meta name="description" content="Bebop Jogos: loja de card games, jogos de tabuleiro e RPG em Brusque, SC. Torneios toda semana de Pokémon, Magic, One Piece, Lorcana e mais.">
+<meta property="og:title" content="Bebop Jogos"><meta property="og:description" content="TCG, boardgames e RPG em Brusque, SC. Torneios toda semana."><meta property="og:image" content="images/madrugadao.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Montserrat:wght@500;700&family=Audiowide&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--c:#38c6ff;--m:#c77dff;--y:#e8f03a;--bg:#120a2a;--card:#1d1240;--ink:#e8f7ff;--dim:#9fb3c8}
 *{box-sizing:border-box;min-width:0}
@@ -20,7 +21,7 @@ nav{display:flex;gap:20px;margin-left:auto;font-weight:700}nav a{text-decoration
 .hero{background:radial-gradient(circle at 78% 40%,#c77dff33,transparent 55%),#0c0620;border-bottom:2px solid var(--m)}
 .hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:center;padding-block:36px}
 .hero p{font-size:20px;color:var(--dim);max-width:30em}.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-.info{display:flex;gap:28px;flex-wrap:wrap;margin-top:28px;font-weight:700}.info span{color:var(--c);display:block;font-size:13px;text-transform:uppercase}
+.info{display:flex;gap:28px;flex-wrap:wrap;margin-top:28px;font-weight:700}.info span{color:var(--c);display:block;font-size:14px;text-transform:uppercase}
 .open{color:#3dff8a}
 .photo{aspect-ratio:4/3;position:relative;border:2px solid var(--c);box-shadow:0 0 30px #38c6ff55,inset 0 0 60px #c77dff33;background:repeating-linear-gradient(45deg,#1d1240 0 14px,#100e22 14px 28px);display:grid;place-items:center;text-align:center;color:var(--dim);clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,34px 100%,0 calc(100% - 34px))}
 .car{position:relative;border:2px solid var(--c);box-shadow:0 0 30px #38c6ff55;overflow:hidden}.cw{position:relative}
@@ -29,7 +30,7 @@ nav{display:flex;gap:20px;margin-left:auto;font-weight:700}nav a{text-decoration
 .sl img{position:absolute;inset:0;height:100%;width:100%;object-fit:contain}.sl img.bg{position:absolute;inset:0;object-fit:cover;filter:blur(24px) brightness(.45);transform:scale(1.15)}.sl.ph{background:repeating-linear-gradient(45deg,#1d1240 0 14px,#170e36 14px 28px);color:var(--dim);text-align:center}.sl.ph b{display:block;font-family:"Archivo Black";color:var(--c)}
 .cap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;background:#0c0620;border:2px solid var(--c);border-top:0}.cap{justify-content:center}.tag{position:absolute;top:10px;left:10px;z-index:2;background:var(--m);color:#0c0620;text-transform:uppercase;font-size:13px;padding:4px 12px;box-shadow:0 0 14px #c77dff88}
 .nv{position:absolute;top:50%;translate:0 -50%;width:44px;height:44px;border:0;background:#0c0620cc;color:var(--c);font-size:30px;cursor:pointer}.nv.p{left:8px}.nv.n{right:8px}
-.dots{display:flex;gap:8px}.dots button{width:12px;height:12px;padding:0;border:1px solid var(--c);background:transparent;cursor:pointer}.dots button[aria-current=true]{background:var(--c)}
+.dots{display:flex;gap:8px}.dots button{width:44px;height:44px;padding:0;border:0;background:transparent;cursor:pointer;display:grid;place-items:center}.dots button::after{content:"";width:12px;height:12px;border:1px solid var(--c)}.dots button[aria-current=true]::after{background:var(--c)}.dots{gap:0!important}
 .photo b{font-family:"Archivo Black";color:var(--c);display:block;font-size:15px}
 section{padding:48px 0}.alt{background:#0f0d1fcc;border-block:1px solid #38c6ff22}
 .note{font-size:14px;color:var(--dim)}
@@ -41,15 +42,12 @@ input{flex:1 1 220px}
 .g{background:var(--card);border:1px solid #38c6ff44;padding:18px;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,0 100%)}
 .g .art{height:110px;margin:-18px -18px 14px;display:grid;place-items:center;font:40px "Archivo Black";color:#0c0620}
 .tags{display:flex;gap:6px;flex-wrap:wrap;font-size:14px;color:var(--dim)}.tags i{font-style:normal;border:1px solid #ffffff22;padding:1px 8px}
-.sc{display:block;font:400 .85em "Kaushan Script",cursive;color:#fff;text-transform:none;margin:-.35em 0 0 1.6em;transform:rotate(-4deg);transform-origin:left}
 
 .wk{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:22px}
 .day{background:var(--card);border-top:3px solid var(--m);padding:18px;display:flex;flex-direction:column;gap:6px}
 .day h3{font-size:30px;color:var(--m);margin:0 0 6px}.day p{margin:0;font-weight:700;text-transform:uppercase}
-.day.now{border-color:var(--c);box-shadow:0 0 24px #38c6ff66}.day.now h3{color:var(--c)}.day .tg{font-size:12px;color:var(--c);font-weight:700}
+.day.now{border-color:var(--c);box-shadow:0 0 24px #38c6ff66}.day.now h3{color:var(--c)}.day .tg{font-size:13px;color:var(--c);font-weight:700}
 .day .btn{margin-top:auto;min-height:40px;font-size:14px}
-.ev{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:18px;align-items:center;background:var(--card);border-left:4px solid var(--m);padding:16px 18px;margin-bottom:12px}
-.ev .d{font:26px "Archivo Black";color:var(--y);line-height:1}.ev .d small{display:block;font-size:12px;color:var(--dim)}
 .gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.gal .photo{aspect-ratio:1}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
 .map{display:block;position:relative;border:2px solid var(--c);box-shadow:0 0 24px #38c6ff55;text-decoration:none}.map svg{display:block;width:100%;height:260px}.map span{position:absolute;left:12px;bottom:12px;background:var(--c);color:#0c0620;font-weight:700;padding:8px 14px}
@@ -57,17 +55,10 @@ input{flex:1 1 220px}
 .sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.sw div{background:var(--card)}.sw i{display:block;height:70px}.sw p{margin:0;padding:8px 10px;font-size:14px}
 footer{background:#05040b;color:var(--dim);border-top:1px solid var(--m);padding:36px 0;font-size:15px}footer .w{display:flex;gap:30px;justify-content:space-between;flex-wrap:wrap}
 :focus-visible{outline:3px solid var(--y);outline-offset:3px}
-@media(max-width:820px){.hero .w{grid-template-columns:1fr}nav{display:none}header .btn{margin-left:auto}.sc{display:block;font:400 .85em "Kaushan Script",cursive;color:#fff;text-transform:none;margin:-.35em 0 0 1.6em;transform:rotate(-4deg);transform-origin:left}
-
-.wk{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:22px}
-.day{background:var(--card);border-top:3px solid var(--m);padding:18px;display:flex;flex-direction:column;gap:6px}
-.day h3{font-size:30px;color:var(--m);margin:0 0 6px}.day p{margin:0;font-weight:700;text-transform:uppercase}
-.day.now{border-color:var(--c);box-shadow:0 0 24px #38c6ff66}.day.now h3{color:var(--c)}.day .tg{font-size:12px;color:var(--c);font-weight:700}
-.day .btn{margin-top:auto;min-height:40px;font-size:14px}
-.ev{grid-template-columns:70px minmax(0,1fr)}.ev .btn{grid-column:1/-1}}
+@media(max-width:820px){.hero .w{grid-template-columns:1fr}header .w{flex-wrap:wrap;padding-block:8px}nav{order:3;width:100%;margin:0;overflow-x:auto;gap:18px;padding-bottom:4px}nav a{flex:none;min-height:36px;display:flex;align-items:center}header .btn{margin-left:auto}}
 </style></head><body>
 <header><div class="w"><p class="logo"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#38c6ff" stroke-width="2"><path d="M15 2 27 9v12l-12 7L3 21V9z" fill="#38c6ff33"/><path d="M15 2 8 19h14zM3 9l5 10M27 9l-5 10M8 19l7 9 7-9"/></svg>BEBOP</p>
-<nav><a href="#agenda">Agenda</a><a href="#acervo">Acervo</a><a href="#fotos">Fotos</a><a href="#visite">Visite</a><a href="#conteudo">Conteúdo</a></nav>
+<nav><a href="#agenda">Agenda</a><a href="#acervo">Acervo</a><a href="#visite">Visite</a><a href="#conteudo">Conteúdo</a></nav>
 <a class="btn" href="#" data-r>Reservar mesa</a></div></header>
 
 <div class="hero"><div class="w"><div>
@@ -87,22 +78,17 @@ footer{background:#05040b;color:var(--dim);border-top:1px solid var(--m);padding
 <div class="grid" id="games"></div></div></section>
 
 
-<section id="fotos"><div class="w"><h2>Na mesa da Bebop</h2>
-<div class="gal"><div class="photo"><div><b>Foto 1</b>Galera jogando</div></div><div class="photo"><div><b>Foto 2</b>Prateleiras</div></div><div class="photo"><div><b>Foto 3</b>Torneio</div></div><div class="photo"><div><b>Foto 4</b>Fachada</div></div></div></div></section>
 
 <section id="visite" class="alt"><div class="w two"><div><h2>Visite</h2>
 <p>R. Ernesto Bianchini, 35, Guarani, Brusque, SC, 88350-600</p>
 <div class="row"><a class="btn c" href="https://www.google.com/maps/dir/?api=1&destination=R.%20Ernesto%20Bianchini%2C%2035%20-%20Guarani%2C%20Brusque%20-%20SC">Como chegar</a><a class="btn" href="#" data-r>Reservar mesa</a></div></div>
 <div><iframe src="https://www.google.com/maps?q=R.+Ernesto+Bianchini,+35+-+Guarani,+Brusque+-+SC&output=embed" width="100%" height="300" style="border:2px solid var(--c);display:block" title="Mapa da Bebop Jogos" loading="lazy"></iframe>
-<h3 style="margin-top:24px">Horários</h3><div class="hrs" id="hrs"></div></div></div></section>
+<div id="hbox"><h3 style="margin-top:24px">Horários</h3><div class="hrs" id="hrs"></div></div></div></div></section>
 
 <section id="conteudo"><div class="w"><h2>Conteúdo e comunidade</h2><div class="grid" id="links"></div></div></section>
 
-<section class="alt"><div class="w"><h2>Identidade visual</h2>
-<p class="note">Cores e fontes aproximadas a partir da arte da agenda. Falta o arquivo original do logo.</p>
-<div class="sw" id="sw"></div><p>Da arte da agenda: títulos em fonte pesada (proposta <b>Archivo Black</b>), destaque manuscrito (<b>Kaushan Script</b>), logo em fonte tecno arredondada (aprox. <b>Audiowide</b>) e texto em <b>Montserrat</b>. Logo: dado D20 azul com “BEBOP JOGOS” e a linha “TCG · BOARDGAMES · RPG”. Tom de voz informal e de comunidade: “Vem junto”, “Acompanhe a gente”.</p></div></section>
 
-<footer><div class="w"><div><p class="logo"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#38c6ff" stroke-width="2"><path d="M15 2 27 9v12l-12 7L3 21V9z" fill="#38c6ff33"/><path d="M15 2 8 19h14zM3 9l5 10M27 9l-5 10M8 19l7 9 7-9"/></svg>BEBOP</p><p>A sua próxima aventura começa aqui!</p></div><div>WhatsApp: (47) 99110-0346<br>Brusque, SC</div><div>Protótipo v3</div></div></footer>
+<footer><div class="w"><div><p class="logo"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#38c6ff" stroke-width="2"><path d="M15 2 27 9v12l-12 7L3 21V9z" fill="#38c6ff33"/><path d="M15 2 8 19h14zM3 9l5 10M27 9l-5 10M8 19l7 9 7-9"/></svg>BEBOP</p><p>A sua próxima aventura começa aqui!</p></div><div>WhatsApp: (47) 99110-0346<br>Brusque, SC</div><div>TCG · Boardgames · RPG</div></div></footer>
 <script src="config.js"></script><script>{
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
@@ -116,7 +102,7 @@ async function carregar(){
  const h={apikey:CFG.supabaseAnonKey,Authorization:'Bearer '+CFG.supabaseAnonKey};
  const get=t=>fetch(`${CFG.supabaseUrl}/rest/v1/${t}?select=*&order=ordem`,{headers:h}).then(r=>{if(!r.ok)throw Error(t);return r.json()});
  const [carrossel,agenda,acervo,horarios,cfg]=await Promise.all(['carrossel','agenda','acervo','horarios'].map(get).concat(fetch(`${CFG.supabaseUrl}/rest/v1/config?select=*`,{headers:h}).then(r=>r.json())));
- return {carrossel:carrossel.map(c=>({...c,imagem:c.imagem_url})),agenda,acervo,horarios,aviso_topo:(cfg.find(c=>c.chave=='aviso_topo')||{}).valor};
+ return {carrossel:carrossel.map(c=>({...c,imagem:c.imagem_url})),agenda,acervo:acervo.map(g=>({...g,imagem:g.imagem_url})),horarios,aviso_topo:(cfg.find(c=>c.chave=='aviso_topo')||{}).valor};
 }
 carregar().catch(e=>{console.error(e);return fetch('content.json').then(r=>r.json())}).then(D=>{
 /* carrossel */
@@ -141,12 +127,11 @@ function draw(){const t=q.value.toLowerCase(),n=+np.value;
 const r=G.filter(g=>(cat=="Todos"||g.categoria==cat)&&String(g.nome).toLowerCase().includes(t)&&(!n||(g.min<=n&&g.max>=n)));
 $('games').innerHTML=r.length?r.map(g=>`<div class="g"><div class="art" style="background:${CORES[g.categoria]||"#38c6ff"}">${g.imagem?`<img src="${esc(g.imagem)}" alt="" style="width:100%;height:100%;object-fit:cover">`:esc(String(g.nome)[0])}</div><h3>${esc(g.nome)}</h3><div class="tags"><i>${g.min==g.max?esc(g.min):esc(g.min)+"–"+esc(g.max)} jog.</i>${g.tempo?`<i>${esc(g.tempo)} min</i>`:""}<i>${esc(g.categoria)}</i></div></div>`).join(''):'<p>Nenhum jogo encontrado.</p>'}
 q.oninput=draw;np.onchange=draw;draw();
+$('acervo').hidden=!G.length;document.querySelector('a[href="#acervo"].btn')&&(document.querySelector('a[href="#acervo"].btn').hidden=!G.length);document.querySelector('nav a[href="#acervo"]').hidden=!G.length;
 /* horários */
-$('hrs').innerHTML=(D.horarios||[]).map(h=>`<div><span>${esc(h.dias)}</span><b>${esc(h.horas)}</b></div>`).join('');
+$('hbox').hidden=!(D.horarios||[]).length;$('hrs').innerHTML=(D.horarios||[]).map(h=>`<div><span>${esc(h.dias)}</span><b>${esc(h.horas)}</b></div>`).join('');
 $('today').textContent=D.aviso_topo||"Aberto hoje";
 }).catch(e=>console.error('content.json',e));
 const L=[["YouTube","Gameplays e indicações","https://www.youtube.com/@BebopJogos","#c77dff"],["TikTok","@bebop.jogos","https://tiktok.com/@bebop.jogos","#38c6ff"],["Instagram","@bebopjogos","https://instagram.com/bebopjogos","#e8f03a"],["Comunidade","Grupo do WhatsApp","https://chat.whatsapp.com/IjRegkDdSWJ6BVEMMuPj9o","#3dff8a"]];
 $('links').innerHTML=L.map(l=>`<a class="g" href="${l[2]}" style="text-decoration:none"><div class="art" style="background:${l[3]}">${l[0][0]}</div><h3>${l[0]}</h3><p class="note">${l[1]}</p></a>`).join('');
-const S=[["#38c6ff","Azul Bebop"],["#c77dff","Lilás dos dias"],["#e040fb","Magenta neon"],["#e8f03a","Amarelo divisor"],["#120a2a","Roxo noite"]];
-$('sw').innerHTML=S.map(s=>`<div><i style="background:${s[0]}"></i><p><b>${s[0]}</b><br>${s[1]}</p></div>`).join('');
 }</script></body></html>
