@@ -60,7 +60,7 @@ async function listar(){
  $('lista').innerHTML=error?'<p>Erro ao carregar.</p>':dados.map((r,i)=>{const [img,a,b]=SEC[aba].linha(r);return `<div class="row">${img?`<img src="${esc(img)}" alt="">`:''}<div class="t"><b>${esc(a)}</b><small>${esc(b)}</small></div><button class="s" data-up="${i}" aria-label="Subir" ${i?'':'disabled'}>↑</button><button class="s" data-ed="${i}">Editar</button><button class="d" data-rm="${i}">Remover</button></div>`}).join('')||'<p class="msg">Nada cadastrado.</p>'}
 $('lista').onclick=async e=>{const d=e.target.dataset;
  if(d.ed)abrir(dados[d.ed]);
- if(d.rm&&confirmar(e.target)){const {error}=await sb.from(aba).delete().eq('id',dados[d.rm].id);if(error)alerta('Não foi possível remover.');listar()}
+ if(d.rm&&confirmar(e.target)){const {data:rm,error}=await sb.from(aba).delete().eq('id',dados[d.rm].id).select();if(error||!rm?.length)alerta('Não foi possível remover.');listar()}
  if(d.up){const i=+d.up,a=dados[i],b=dados[i-1];const {error}=await sb.from(aba).upsert([{...a,ordem:b.ordem},{...b,ordem:a.ordem===b.ordem?b.ordem+1:a.ordem}]);if(error)alerta('Não foi possível reordenar.');listar()}};
 function alerta(t){$('erro').textContent=t;setTimeout(()=>$('erro').textContent='',5000)}
 function confirmar(b){if(b.dataset.ok)return true;b.dataset.ok=1;b.textContent='Confirmar?';setTimeout(()=>{delete b.dataset.ok;b.textContent='Remover'},3000);return false}

@@ -46,7 +46,7 @@ create policy "admin envia imagens" on storage.objects for insert to authenticat
 create policy "admin remove imagens" on storage.objects for delete to authenticated using (bucket_id = 'imagens' and public.is_admin());
 
 -- Conteúdo inicial (o mesmo que está no site hoje)
-insert into public.config values ('aviso_topo','Aberto hoje') on conflict do nothing;
+insert into public.config values ('aviso_topo','Torneios toda semana') on conflict do nothing;
 insert into public.carrossel (imagem_url,legenda,descricao,ordem) values ('https://archeraf.github.io/bebop-jogos-site/images/madrugadao.jpg','Promoção','Último Madrugadão, 19 de dezembro, das 22h às 5h',0);
 insert into public.carrossel (imagem_url,legenda,descricao,ordem) values ('https://archeraf.github.io/bebop-jogos-site/images/agenda.jpg','Agenda de torneios','Agenda semanal de torneios',1);
 insert into public.carrossel (imagem_url,legenda,descricao,ordem) values ('https://archeraf.github.io/bebop-jogos-site/images/loja.jpg','A loja','Interior da loja',2);

@@ -6,7 +6,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Montserrat:wght@500;700&family=Audiowide&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--c:#38c6ff;--m:#c77dff;--y:#e8f03a;--bg:#120a2a;--card:#1d1240;--ink:#e8f7ff;--dim:#9fb3c8}
-*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}*{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip;background-image:linear-gradient(#38c6ff0a 1px,transparent 1px),linear-gradient(90deg,#38c6ff0a 1px,transparent 1px);background-size:40px 40px}
 html{scroll-padding-top:80px}
 h1,h2,h3{font-family:"Archivo Black",sans-serif;text-transform:uppercase;line-height:1.08;margin:0 0 .45em}
@@ -65,7 +65,7 @@ footer{background:#05040b;color:var(--dim);border-top:1px solid var(--m);padding
 <p style="color:var(--m);font-weight:700;letter-spacing:.1em;margin:0 0 10px">TCG · BOARDGAMES · RPG</p><h1>A sua próxima aventura começa aqui!</h1>
 <p>Loja de card games, jogos de tabuleiro e RPG em Brusque. Torneios toda semana de Pokémon, Magic, One Piece e muito mais.</p>
 <div class="row"><a class="btn" href="#" data-r>Reservar mesa no WhatsApp</a><a class="btn c" href="#acervo">Ver acervo</a></div>
-<div class="info"><div><span>Aviso</span><b id="today">Aberto</b></div><div><span>Endereço</span>R. Ernesto Bianchini, 35, Guarani</div><div><span>WhatsApp</span>(47) 99110-0346</div></div></div>
+<div class="info"><div><span>Aviso</span><b id="today"></b></div><div><span>Endereço</span>R. Ernesto Bianchini, 35, Guarani</div><div><span>WhatsApp</span>(47) 99110-0346</div></div></div>
 <div class="car"><div class="cw"><div class="track" id="tr" tabindex="0" aria-label="Destaques da loja">
 </div><b class="tag" id="cap"></b><button class="nv p" id="pv" aria-label="Anterior">‹</button><button class="nv n" id="nx" aria-label="Próxima">›</button></div></div><div class="cap"><div class="dots" id="dots"></div></div></div></div>
 
@@ -130,7 +130,7 @@ q.oninput=draw;np.onchange=draw;draw();
 $('acervo').hidden=!G.length;document.querySelector('a[href="#acervo"].btn')&&(document.querySelector('a[href="#acervo"].btn').hidden=!G.length);document.querySelector('nav a[href="#acervo"]').hidden=!G.length;
 /* horários */
 $('hbox').hidden=!(D.horarios||[]).length;$('hrs').innerHTML=(D.horarios||[]).map(h=>`<div><span>${esc(h.dias)}</span><b>${esc(h.horas)}</b></div>`).join('');
-$('today').textContent=D.aviso_topo||"Aberto hoje";
+$('today').textContent=D.aviso_topo||"Torneios toda semana";
 }).catch(e=>console.error('content.json',e));
 const L=[["YouTube","Gameplays e indicações","https://www.youtube.com/@BebopJogos","#c77dff"],["TikTok","@bebop.jogos","https://tiktok.com/@bebop.jogos","#38c6ff"],["Instagram","@bebopjogos","https://instagram.com/bebopjogos","#e8f03a"],["Comunidade","Grupo do WhatsApp","https://chat.whatsapp.com/IjRegkDdSWJ6BVEMMuPj9o","#3dff8a"]];
 $('links').innerHTML=L.map(l=>`<a class="g" href="${l[2]}" style="text-decoration:none"><div class="art" style="background:${l[3]}">${l[0][0]}</div><h3>${l[0]}</h3><p class="note">${l[1]}</p></a>`).join('');
